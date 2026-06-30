@@ -1,0 +1,19 @@
+services:
+  bibliotheque:
+    build: .
+    image: ghcr.io/OWNER/bibliotheque-devops:latest
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: /app/data/library.db
+    volumes:
+      - library-data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json,urllib.request; print(json.load(urllib.request.urlopen('http://127.0.0.1:8000/api/health'))['status'])"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  library-data:
+

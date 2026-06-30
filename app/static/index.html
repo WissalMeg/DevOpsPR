@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bibliotheque DevOps</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">Mini-projet DevOps</p>
+      <h1>Bibliotheque DevOps</h1>
+      <p>Catalogue, emprunts, retours et recherche avec persistance SQLite.</p>
+    </div>
+    <form id="loan-form">
+      <label>Livre
+        <select name="book_id" id="book-select"></select>
+      </label>
+      <label>Emprunteur
+        <input name="borrower" required placeholder="Nom complet">
+      </label>
+      <button type="submit">Creer un emprunt</button>
+    </form>
+  </header>
+
+  <main>
+    <section>
+      <div class="section-title">
+        <h2>Catalogue</h2>
+        <input id="search" placeholder="Rechercher titre, auteur, categorie">
+      </div>
+      <div id="books" class="grid"></div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>Emprunts</h2>
+        <button id="active-toggle" type="button">Voir actifs</button>
+      </div>
+      <div id="loans" class="table"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
+

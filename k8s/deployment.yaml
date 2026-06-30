@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bibliotheque-devops
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bibliotheque-devops
+  template:
+    metadata:
+      labels:
+        app: bibliotheque-devops
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/OWNER/bibliotheque-devops:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: bibliotheque-config
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
